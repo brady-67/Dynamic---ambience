@@ -65,6 +65,12 @@ const projects: Project[] = [
     span: '',
   },
   {
+    title: 'Floating TV Wall Unit',
+    category: 'Residential',
+    image: '/portfolio/tv-wall-unit.webp',
+    span: 'row-span-2',
+  },
+  {
     title: 'Navy Office Carpet Tiles',
     category: 'Flooring',
     image: '/portfolio/carpet-navy-office.webp',
@@ -80,7 +86,7 @@ const projects: Project[] = [
     title: 'Accent-Stripe Carpet Tiles',
     category: 'Flooring',
     image: '/portfolio/carpet-accent-stripe.webp',
-    span: '',
+    span: 'lg:col-span-2',
   },
 ];
 
