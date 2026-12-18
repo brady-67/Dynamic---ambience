@@ -6,6 +6,7 @@ interface Project {
   category: string;
   image: string;
   span: string;
+  position?: string;
 }
 
 const projects: Project[] = [
@@ -44,6 +45,43 @@ const projects: Project[] = [
       'https://images.pexels.com/photos/7511754/pexels-photo-7511754.jpeg?auto=compress&cs=tinysrgb&w=900',
     span: '',
   },
+  {
+    title: 'Rain Shower & Water Heater',
+    category: 'Bathroom',
+    image: '/portfolio/shower-setup.webp',
+    span: 'row-span-2',
+    position: 'object-[50%_25%]',
+  },
+  {
+    title: 'Artificial Grass Balcony',
+    category: 'Outdoor',
+    image: '/portfolio/balcony-grass.webp',
+    span: '',
+  },
+  {
+    title: 'Executive Lounge Carpet',
+    category: 'Flooring',
+    image: '/portfolio/carpet-lounge-grey.webp',
+    span: '',
+  },
+  {
+    title: 'Navy Office Carpet Tiles',
+    category: 'Flooring',
+    image: '/portfolio/carpet-navy-office.webp',
+    span: '',
+  },
+  {
+    title: 'Slate Carpet Tile Flooring',
+    category: 'Flooring',
+    image: '/portfolio/carpet-slate-tiles.webp',
+    span: '',
+  },
+  {
+    title: 'Accent-Stripe Carpet Tiles',
+    category: 'Flooring',
+    image: '/portfolio/carpet-accent-stripe.webp',
+    span: '',
+  },
 ];
 
 export default function Portfolio() {
@@ -75,7 +113,9 @@ export default function Portfolio() {
               <img
                 src={p.image}
                 alt={p.title}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+                decoding="async"
+                className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${p.position ?? ''}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-6">
