@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { Phone, MapPin, Clock, Send, Check, Loader2 } from 'lucide-react';
 import { useReveal } from '@/lib/useReveal';
 
-// Enquiries are delivered to this inbox via FormSubmit (https://formsubmit.co).
-// The first submission after deploying triggers a one-time activation email to this
-// address; click the link in it and the form starts delivering.
-const ENQUIRY_EMAIL = 'dynamickenya1989@gmail.com';
-const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`;
+// Enquiries are emailed by Web3Forms (https://web3forms.com). The access key is meant to be
+// public: it only lets people send a form to the inbox it was created for.
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = '84f9e067-cc26-4afe-9ad7-bd897555c241';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -41,27 +40,26 @@ export default function Contact() {
     setError('');
 
     try {
-      const res = await fetch(ENQUIRY_ENDPOINT, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New enquiry from ${name} — Dynamic Ambience website`,
+          from_name: 'Dynamic Ambience website',
           name,
           phone: phone || 'Not provided',
-          email: email || undefined,
+          ...(email ? { email } : {}),
           message,
-          _honey: String(data.get('_honey') ?? ''),
-          _subject: `New enquiry from ${name} — Dynamic Ambience website`,
-          _template: 'table',
-          _captcha: 'false',
+          botcheck: data.get('botcheck') ? true : false,
         }),
       });
 
       const result = (await res.json().catch(() => null)) as
-        | { success?: boolean | string; message?: string }
+        | { success?: boolean; message?: string }
         | null;
-      const ok = res.ok && (result?.success === true || result?.success === 'true');
 
-      if (!ok) {
+      if (!res.ok || !result?.success) {
         throw new Error(result?.message || 'The enquiry could not be sent.');
       }
 
@@ -131,8 +129,8 @@ export default function Contact() {
         >
           {/* Honeypot: hidden from people, filled in by spam bots */}
           <input
-            type="text"
-            name="_honey"
+            type="checkbox"
+            name="botcheck"
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
